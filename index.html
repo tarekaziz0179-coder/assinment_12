@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cabage - Tasty & Healthy Organic Food</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script>
+tailwind.config={theme:{extend:{colors:{greenx:'#79ad13',darkgreen:'#123b16',cream:'#f8f6ed',ink:'#20231e'},fontFamily:{sans:['DM Sans','sans-serif']}}}}
+</script>
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{font-family:'DM Sans',sans-serif;color:#20231e}
+.containerx{width:min(1120px,calc(100% - 40px));margin:auto}
+.topline{height:10px;background:#10451f}
+.hero{background:#f8f6ed;position:relative;overflow:hidden}
+.hero:before{content:"";position:absolute;left:-45px;top:35px;width:140px;height:180px;background:radial-gradient(ellipse at 30% 20%,#9fbd60 0 5px,transparent 6px),radial-gradient(ellipse at 65% 45%,#9fbd60 0 5px,transparent 6px),radial-gradient(ellipse at 40% 70%,#9fbd60 0 6px,transparent 7px);opacity:.6;transform:rotate(-25deg)}
+.section-title{text-align:center;font-size:25px;font-weight:800;line-height:1.2}
+.section-title:after{content:"";display:block;width:48px;height:3px;border-radius:4px;background:#8bbd27;margin:12px auto 0}
+.subline{text-align:center;color:#aaa;font-size:10px;margin-top:10px}
+.promo{min-height:112px;display:flex;align-items:center;justify-content:space-between;padding:18px 24px;color:white;overflow:hidden}
+.promo h3{font-size:19px;font-weight:800;line-height:1.2}.promo p{font-size:10px}
+.prod{border:1px solid #f0f0eb;padding:9px 9px 12px;background:white;transition:.2s;min-width:0}
+.prod:hover{transform:translateY(-3px);box-shadow:0 8px 20px #183c1514}
+.prod img{width:100%;height:126px;object-fit:cover;background:#f7f3e8}
+.prod h4{font-size:11px;font-weight:700;margin-top:9px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.price{font-size:10px;color:#79ad13;margin-top:4px;font-weight:700}
+.price del{color:#aaa;font-weight:400;margin-left:5px}
+.product-img{height:135px;width:100%;object-fit:cover;background:#f7f1e4}
+.category-band{background:#102f0d;position:relative;overflow:hidden}
+.category-band:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 15% 15%,#557b2a 0 2px,transparent 3px),radial-gradient(ellipse at 80% 60%,#557b2a 0 3px,transparent 4px);background-size:45px 45px;opacity:.5}
+.faq details{border:1px solid #eee;padding:13px 15px;background:white}
+.faq summary{font-size:11px;font-weight:700;cursor:pointer;list-style:none;display:flex;justify-content:space-between}
+.faq summary:after{content:"+";color:#78ac14;font-size:17px;line-height:12px}
+.faq details[open] summary:after{content:"−"}
+footer{background:#171b2b;color:#c5c7ce}
+@media(max-width:767px){.containerx{width:min(100% - 28px,560px)}.hero-grid{padding-top:42px;padding-bottom:35px}.hero-art{height:220px}.prod img{height:105px}.product-img{height:115px}.promo{min-height:95px;padding:14px}.promo h3{font-size:16px}.navlinks{display:none}.mobile-nav.open{display:flex}.section-title{font-size:22px}}
+</style>
+</head>
+<body class="bg-white">
+<div class="topline"></div>
+<header class="h-[66px] bg-white border-b border-gray-100 sticky top-0 z-50">
+ <div class="containerx h-full flex items-center justify-between">
+  <a href="#home" class="flex items-center"><img src="assets/logo.webp" alt="Cabbage" class="w-[150px] h-auto"></a>
+  <nav class="navlinks flex items-center gap-7 text-[10px] font-bold text-gray-600">
+   <a class="text-greenx" href="#home">Home</a><a href="#products">Shop</a><a href="#categories">Pages</a><a href="#blog">Blog</a><a href="#about">About</a><a href="#contact">Contact</a>
+  </nav>
+  <div class="flex items-center gap-4 text-[13px]"><button aria-label="Search">⌕</button><button aria-label="Wishlist">♡</button><button aria-label="Cart">🛒</button><a href="#products" class="bg-greenx text-white px-4 py-2.5 text-[9px] font-bold rounded-sm">SHOP NOW</a><button id="menuToggle" class="md:hidden text-xl">☰</button></div>
+ </div>
+ <nav id="mobileNav" class="mobile-nav hidden bg-white shadow-md p-5 flex-col gap-3 text-xs font-bold md:hidden"><a href="#home">Home</a><a href="#products">Shop</a><a href="#categories">Pages</a><a href="#blog">Blog</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+</header>
+
+<main>
+<!-- HERO -->
+<section id="home" class="hero">
+ <div class="containerx hero-grid min-h-[320px] grid md:grid-cols-2 items-center gap-4 py-8">
+  <div class="relative z-10 pl-2">
+   <p class="text-greenx text-[10px] font-bold tracking-widest mb-2">✿ 100% FRESH FOOD</p>
+   <h1 class="text-[34px] md:text-[39px] leading-[1.08] font-extrabold tracking-tight">Tasty &amp; Healthy<br>organic Food</h1>
+   <p class="text-gray-400 text-[10px] mt-3 max-w-[290px] leading-5">Fresh and healthy organic food for your family. Natural taste, straight from the farm.</p>
+   <a href="#products" class="inline-block mt-4 bg-greenx text-white text-[10px] font-bold px-5 py-2.5">Shop Now</a>
+  </div>
+  <div class="hero-art flex justify-center items-center h-[280px]">
+   <!-- Inline illustration: wooden mortar, pestle and herbs -->
+   <svg viewBox="0 0 520 330" class="w-full max-w-[490px] h-full" role="img" aria-label="Wooden mortar and pestle with fresh herbs">
+    <defs><linearGradient id="wood" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#f4c27b"/><stop offset=".55" stop-color="#c98242"/><stop offset="1" stop-color="#9a572b"/></linearGradient><linearGradient id="pestle" x1="0" x2="1"><stop stop-color="#f7d39b"/><stop offset="1" stop-color="#bd7940"/></linearGradient></defs>
+    <g fill="#6e9c2b"><path d="M120 190Q70 115 40 145Q75 200 120 190"/><path d="M137 178Q125 100 85 95Q83 145 137 178"/><path d="M105 210Q40 195 30 235Q78 250 105 210"/><path d="M365 175Q395 95 442 105Q427 160 365 175"/><path d="M374 190Q445 155 475 190Q430 222 374 190"/><path d="M348 156Q342 90 380 72Q395 121 348 156"/></g>
+    <g fill="#a8c75c"><ellipse cx="80" cy="115" rx="12" ry="28" transform="rotate(-45 80 115)"/><ellipse cx="45" cy="185" rx="12" ry="27" transform="rotate(-65 45 185)"/><ellipse cx="425" cy="105" rx="11" ry="26" transform="rotate(35 425 105)"/><ellipse cx="455" cy="178" rx="12" ry="27" transform="rotate(60 455 178)"/></g>
+    <g fill="#e8a6a9"><circle cx="350" cy="75" r="8"/><circle cx="370" cy="55" r="6"/><circle cx="395" cy="83" r="7"/><circle cx="410" cy="48" r="5"/><circle cx="335" cy="48" r="5"/></g>
+    <g stroke="#679a35" stroke-width="3" fill="none"><path d="M370 155Q355 92 350 65M380 160Q395 105 410 48M370 158Q375 95 370 55"/></g>
+    <path d="M235 38L350 145" stroke="#9b5c31" stroke-width="34" stroke-linecap="round"/><path d="M232 35L347 142" stroke="url(#pestle)" stroke-width="25" stroke-linecap="round"/>
+    <path d="M155 180Q245 153 337 180L315 272Q248 310 178 272Z" fill="url(#wood)" stroke="#9c5e32" stroke-width="4"/>
+    <ellipse cx="246" cy="181" rx="93" ry="28" fill="#d89b5d" stroke="#a76535" stroke-width="4"/>
+    <ellipse cx="246" cy="178" rx="75" ry="17" fill="#704528"/>
+    <path d="M179 203Q247 226 314 203" fill="none" stroke="#f5c98d" stroke-width="5" opacity=".65"/>
+    <path d="M200 225Q246 243 294 225M190 248Q247 267 305 247" fill="none" stroke="#9e6135" stroke-width="3" opacity=".5"/>
+    <g fill="#4e8d29"><path d="M205 172Q173 133 150 150Q167 180 205 172"/><path d="M215 169Q210 126 180 120Q181 155 215 169"/><path d="M290 169Q316 125 344 138Q328 170 290 169"/><path d="M280 168Q281 123 310 112Q314 151 280 168"/></g>
+    <g fill="#8ebc4a"><ellipse cx="162" cy="147" rx="8" ry="19" transform="rotate(-45 162 147)"/><ellipse cx="333" cy="132" rx="8" ry="18" transform="rotate(40 333 132)"/></g>
+   </svg>
+  </div>
+ </div>
+</section>
+
+<!-- THREE PROMO TILES -->
+<section class="containerx relative z-10 -mt-1">
+ <div class="grid md:grid-cols-3 gap-4">
+  <div class="promo bg-[#f18b00]"><div><p class="font-bold uppercase tracking-wider">Fresh &amp; natural</p><h3>Big Sale</h3><p>Natural &amp; fresh food</p></div><span class="text-5xl">🍊</span></div>
+  <div class="promo bg-[#153d1a]"><div><p class="font-bold uppercase tracking-wider text-lime-300">Special offer</p><h3>Save 20%</h3><p>On selected products</p></div><span class="text-5xl">🍾</span></div>
+  <div class="promo bg-[#80b517]"><div><p class="font-bold uppercase tracking-wider">Healthy choice</p><h3>Up To 20%</h3><p>Organic products</p></div><span class="text-5xl">🥬</span></div>
+ </div>
+</section>
+
+<!-- FEATURED -->
+<section class="containerx py-[62px]">
+ <h2 class="section-title">Featured Products</h2><p class="subline">Fresh and healthy products selected for you</p>
+ <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-7">
+  <article class="prod"><img src="https://images.unsplash.com/photo-1445282768818-728615cc910a?auto=format&fit=crop&w=500&q=85" alt="Carrots"><h4>Fresh Carrots</h4><p class="price">$2.50 <del>$3.00</del></p></article>
+  <article class="prod"><img src="https://images.unsplash.com/photo-1518569656558-1f25e69d93d7?auto=format&fit=crop&w=500&q=85" alt="Eggs"><h4>Farm Fresh Eggs</h4><p class="price">$3.20</p></article>
+  <article class="prod"><img src="https://images.unsplash.com/photo-1459411621453-7b03977f4bfc?auto=format&fit=crop&w=500&q=85" alt="Broccoli"><h4>Green Broccoli</h4><p class="price">$2.80</p></article>
+  <article class="prod"><img src="https://images.unsplash.com/photo-1551754655-cd27e38d2076?auto=format&fit=crop&w=500&q=85" alt="Corn"><h4>Fresh Sweet Corn</h4><p class="price">$1.90</p></article>
+  <article class="prod"><img src="https://images.unsplash.com/photo-1547514701-42782101795e?auto=format&fit=crop&w=500&q=85" alt="Orange"><h4>Fresh Orange</h4><p class="price">$2.40</p></article>
+  <article class="prod"><img src="https://images.unsplash.com/photo-1523049673857-eb18f1d7b578?auto=format&fit=crop&w=500&q=85" alt="Avocado"><h4>Fresh Avocado</h4><p class="price">$4.00</p></article>
+  <article class="prod"><img src="https://images.unsplash.com/photo-1490474418585-ba9bad8fd0ea?auto=format&fit=crop&w=500&q=85" alt="Peaches"><h4>Sweet Fruits</h4><p class="price">$3.50</p></article>
+  <article class="prod"><img src="https://images.unsplash.com/photo-1579113800032-c38bd7635818?auto=format&fit=crop&w=500&q=85" alt="Juice"><h4>Fresh Juice</h4><p class="price">$2.10</p></article>
+ </div>
+</section>
+
+<!-- HONEY FEATURE -->
+<section class="bg-cream">
+ <div class="containerx min-h-[255px] py-8 grid md:grid-cols-2 items-center gap-8">
+  <div class="flex justify-center"><img class="h-[205px] w-full max-w-[390px] object-contain" src="https://images.unsplash.com/photo-1587049352851-8d4e89133924?auto=format&fit=crop&w=700&q=85" alt="Natural honey jar"></div>
+  <div><p class="text-greenx text-[10px] font-bold tracking-widest">100% PURE &amp; NATURAL</p><h2 class="text-[25px] leading-tight font-extrabold mt-2">Original Stock Honey<br>Combo Package</h2><div class="flex gap-2 my-4 text-[10px]"><span class="bg-white rounded-full px-3 py-2">★ 4.9</span><span class="bg-white rounded-full px-3 py-2">100% Natural</span><span class="bg-white rounded-full px-3 py-2">Fresh</span></div><p class="text-gray-500 text-[10px] leading-5 max-w-sm">Pure natural honey carefully collected and packed to preserve its rich taste and goodness.</p><a href="#products" class="inline-block bg-greenx text-white text-[9px] font-bold px-5 py-2.5 mt-4">VIEW PRODUCT</a></div>
+ </div>
+</section>
+
+<!-- OUR PRODUCTS -->
+<section id="products" class="containerx py-[62px]">
+ <h2 class="section-title">Our Products</h2><p class="subline">Discover our healthy organic collection</p>
+ <div class="flex justify-center gap-5 mt-6 mb-5 text-[9px] font-bold text-gray-500"><a class="text-greenx" href="#products">All Products</a><a href="#products">Vegetables</a><a href="#products">Fruits</a><a href="#products">Organic Food</a><a href="#products">Fresh</a></div>
+ <div class="grid grid-cols-2 sm:grid-cols-4 gap-x-5 gap-y-6">
+  <article class="text-center"><img class="product-img" src="https://images.unsplash.com/photo-1615485290382-441e4d049cb5?auto=format&fit=crop&w=500&q=85" alt="Ginger"><h4 class="text-[10px] font-bold mt-2">Dry Ginger</h4><p class="price">৳ 250</p></article>
+  <article class="text-center"><img class="product-img" src="https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?auto=format&fit=crop&w=500&q=85" alt="Olive oil"><h4 class="text-[10px] font-bold mt-2">Olive Oil</h4><p class="price">৳ 450</p></article>
+  <article class="text-center"><img class="product-img" src="https://images.unsplash.com/photo-1523049673857-eb18f1d7b578?auto=format&fit=crop&w=500&q=85" alt="Avocado"><h4 class="text-[10px] font-bold mt-2">Fresh Avocado</h4><p class="price">৳ 320</p></article>
+  <article class="text-center"><img class="product-img" src="https://images.unsplash.com/photo-1603905179139-3f7f7f2f6d6b?auto=format&fit=crop&w=500&q=85" alt="Organic flour"><h4 class="text-[10px] font-bold mt-2">Organic Flour</h4><p class="price">৳ 180</p></article>
+  <article class="text-center"><img class="product-img" src="https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?auto=format&fit=crop&w=500&q=85" alt="Oat food"><h4 class="text-[10px] font-bold mt-2">Oat Snacks</h4><p class="price">৳ 220</p></article>
+  <article class="text-center"><img class="product-img" src="https://images.unsplash.com/photo-1505252585461-04db1eb84625?auto=format&fit=crop&w=500&q=85" alt="Smoothie"><h4 class="text-[10px] font-bold mt-2">Smoothie Mix</h4><p class="price">৳ 280</p></article>
+  <article class="text-center"><img class="product-img" src="https://images.unsplash.com/photo-1504545102780-26774c1bb073?auto=format&fit=crop&w=500&q=85" alt="Mushrooms"><h4 class="text-[10px] font-bold mt-2">Mushrooms</h4><p class="price">৳ 190</p></article>
+  <article class="text-center"><img class="product-img" src="https://images.unsplash.com/photo-1577003833154-a5d3c5e3e7b5?auto=format&fit=crop&w=500&q=85" alt="Fresh fruits"><h4 class="text-[10px] font-bold mt-2">Fresh Fruits</h4><p class="price">৳ 350</p></article>
+ </div>
+</section>
+
+</body>
+</html>
